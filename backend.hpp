@@ -4,8 +4,7 @@
 #include <QString>
 #include <QtQml/qqmlregistration.h>
 
-class Backend : public QObject
-{
+class Backend : public QObject {
     Q_OBJECT
     QML_ELEMENT
     Q_PROPERTY(QString resultUrl READ resultUrl NOTIFY resultUrlChanged)
@@ -20,7 +19,8 @@ public:
     QString errorMessage() const { return m_errorMessage; }
     bool busy() const { return m_busy; }
 
-    Q_INVOKABLE void transfer(const QString &link, const bool &useCookies = true, const QString &browser = QString());
+    Q_INVOKABLE void transfer(const QString &link, const bool &useCookies = true,
+                              const QString &browser = QString());
     Q_INVOKABLE void copyToClipboard();
 
 signals:
