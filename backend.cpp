@@ -1,9 +1,14 @@
 #include "backend.hpp"
 #include <QClipboard>
+#include <QCoreApplication>
 #include <QDebug>
 #include <QGuiApplication>
 #include <QProcess>
+#include <QSettings>
 #include <QUrl>
+#include <qcoreapplication.h>
+#include <qobject.h>
+#include <qsettings.h>
 
 Backend::Backend(QObject *parent) : QObject(parent) {}
 
@@ -35,6 +40,11 @@ void Backend::transfer(const QString &link, const bool &useCookies, const QStrin
 {
     if (m_busy)
         return;
+
+    QSettings settings(QCoreApplication::applicationDirPath() + "/config/config.ini",
+                       QSettings::IniFormat);
+    settings.setValue("useCookies", useCookies);
+    settings.setValue("browser", browser);
 
     const QString target = link.trimmed();
     const QUrl url(target);
@@ -87,4 +97,11 @@ void Backend::copyToClipboard()
 {
     if (!m_resultUrl.isEmpty())
         QGuiApplication::clipboard()->setText(m_resultUrl);
+}
+
+QVariant Backend::loadSettings(const QString &key) const
+{
+    QSettings settings(QCoreApplication::applicationDirPath() + "/config/config.ini",
+                       QSettings::IniFormat);
+    return settings.value(key);
 }

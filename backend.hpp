@@ -2,6 +2,7 @@
 
 #include <QObject>
 #include <QString>
+#include <QVariant>
 #include <QtQml/qqmlregistration.h>
 
 class Backend : public QObject {
@@ -22,6 +23,7 @@ public:
     Q_INVOKABLE void transfer(const QString &link, const bool &useCookies = true,
                               const QString &browser = QString());
     Q_INVOKABLE void copyToClipboard();
+    Q_INVOKABLE QVariant loadSettings(const QString &key) const;
 
 signals:
     void resultUrlChanged();

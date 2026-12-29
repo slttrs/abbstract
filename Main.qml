@@ -80,6 +80,8 @@ ApplicationWindow {
                     verticalAlignment: Text.AlignVCenter
                     leftPadding: useCookies.indicator.width + useCookies.spacing
                 }
+
+                Component.onCompleted: checked = String(backend.loadSettings("useCookies")) === "true"
             }
 
             ComboBox {
@@ -159,6 +161,14 @@ ApplicationWindow {
                         border.color: Theme.border
                         radius: Theme.radius
                     }
+                }
+
+                Component.onCompleted: {
+                    const i = find(backend.loadSettings("browser") || "");
+                    if (i >= 0)
+                        currentIndex = i;
+                    const saved = backend.loadSettings("browser");
+                    console.log("saved:", saved, "count:", count, "index:", find(saved || ""));
                 }
             }
         }
